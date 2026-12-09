@@ -1,6 +1,7 @@
 import type { Question } from '../types/quiz';
 import { EXTRA_A } from './extraA';
 import { EXTRA_B } from './extraB';
+import { HARDENED } from './hardened';
 
 /**
  * Seed bank — 45 NEET SS (Surgical Group) style clinical vignettes, 5 per subject.
@@ -953,4 +954,4 @@ const BASE: Question[] = [
 ];
 
 /** Live bank: seed + expansion packs A & B (pack C pending diagrams). */
-export const QUESTIONS: Question[] = [...BASE, ...EXTRA_A, ...EXTRA_B];
+export const QUESTIONS: Question[] = [...BASE, ...EXTRA_A, ...EXTRA_B].map((q) => HARDENED[q.id] ?? q);
