@@ -100,7 +100,7 @@ export const DIAGRAMS_B: Record<string, Entry> = {
     ['Pure seminoma', 'NEVER raised', 'Mild ↑ in ~15%'],
     ['Yolk sac', '↑↑', '—'],
     ['Choriocarcinoma', '—', '↑↑↑'],
-    ['Embryonal / mixed NSGCT', '± ↑', '± ↑'],
+    ['Embryonal / mixed', '± ↑', '± ↑'],
   ], { note: 'Surgery: radical INGUINAL orchidectomy — never scrotal' }),
   'bladder-injury': tbl('Bladder rupture on CT cystogram', ['', 'Intraperitoneal', 'Extraperitoneal'], [0.24, 0.38, 0.38], [
     ['Mechanism', 'Blow to full bladder — dome', 'Pelvic fracture'],

@@ -6,6 +6,10 @@ import { PED_A } from './extraPedA';
 import { PED_B } from './extraPedB';
 import { PL_A } from './extraPlA';
 import { PL_B } from './extraPlB';
+import { URO_A } from './extraUroA';
+import { URO_B } from './extraUroB';
+import { GI_A } from './extraGiA';
+import { GI_B } from './extraGiB';
 import { HARDENED } from './hardened';
 
 /**
@@ -959,4 +963,4 @@ const BASE: Question[] = [
 ];
 
 /** Live bank: seed + expansion packs A, B & C, with hardened overrides. */
-export const QUESTIONS: Question[] = [...BASE, ...EXTRA_A, ...EXTRA_B, ...EXTRA_C, ...PED_A, ...PED_B, ...PL_A, ...PL_B].map((q) => HARDENED[q.id] ?? q);
+export const QUESTIONS: Question[] = [...BASE, ...EXTRA_A, ...EXTRA_B, ...EXTRA_C, ...PED_A, ...PED_B, ...PL_A, ...PL_B, ...URO_A, ...URO_B, ...GI_A, ...GI_B].map((q) => HARDENED[q.id] ?? q);
