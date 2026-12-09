@@ -1,11 +1,13 @@
 import type { Question } from '../types/quiz';
+import { EXTRA_A } from './extraA';
+import { EXTRA_B } from './extraB';
 
 /**
  * Seed bank — 45 NEET SS (Surgical Group) style clinical vignettes, 5 per subject.
  * Explanations refer to options by content (never by letter) because options are
  * shuffled at runtime.
  */
-export const QUESTIONS: Question[] = [
+const BASE: Question[] = [
   // ───────────────────────── PEDIATRIC SURGERY ─────────────────────────
   {
     id: 'ped-01',
@@ -949,3 +951,6 @@ export const QUESTIONS: Question[] = [
     },
   },
 ];
+
+/** Live bank: seed + expansion packs A & B (pack C pending diagrams). */
+export const QUESTIONS: Question[] = [...BASE, ...EXTRA_A, ...EXTRA_B];

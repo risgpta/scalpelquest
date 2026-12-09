@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Check, Gamepad2, ShieldCheck, Timer } from 'lucide-react';
+import { ArrowLeft, Check, ShieldCheck, Timer } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { lifelineAllowance } from '../lib/game';
 import { useProfile, useQuestionPool } from '../store/useProfile';
 import { SUBJECTS } from '../types/quiz';
-import type { GameMode, QuizConfig, Subject } from '../types/quiz';
+import type { QuizConfig, Subject } from '../types/quiz';
 import { Segmented, SectionTitle, SUBJECT_META } from '../components/ui';
 
 const COUNTS = [10, 20, 30, 40] as const;
@@ -25,19 +24,17 @@ export function QuizSetup({ preset, onBack, onStart }: Props) {
   const [count, setCount] = useState<number>(preset?.count ?? last.count);
   const [minutes, setMinutes] = useState<number>(preset?.minutes ?? last.minutes);
   const [subjects, setSubjects] = useState<Subject[]>(preset?.subjects ?? last.subjects);
-  const [mode, setMode] = useState<GameMode>(preset?.mode ?? last.mode);
 
   const available = useMemo(
     () => (subjects.length ? pool.filter((q) => subjects.includes(q.subject)).length : pool.length),
     [pool, subjects],
   );
   const effective = Math.min(count, available);
-  const ll = lifelineAllowance(effective);
 
   const toggle = (s: Subject) => setSubjects((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
 
   const start = () => {
-    const cfg: QuizConfig = { count: effective, minutes, subjects, mode };
+    const cfg: QuizConfig = { count: effective, minutes, subjects, mode: 'simulation' };
     setLast({ ...cfg, count });
     onStart(cfg);
   };
@@ -115,19 +112,11 @@ export function QuizSetup({ preset, onBack, onStart }: Props) {
           </p>
         )}
 
-        <SectionTitle>Game mode</SectionTitle>
+        <SectionTitle>Exam mode</SectionTitle>
         <div className="space-y-2">
           <ModeCard
-            active={mode === 'arcade'}
-            onClick={() => setMode('arcade')}
-            icon={<Gamepad2 size={22} />}
-            title="Arcade / Learning"
-            desc={`Instant feedback, diagrams & Knowledge Brownies. Lifelines: ${ll.fifty}× 50:50 · ${ll.consult}× Consult · ${ll.freeze}× Freeze.`}
-            tag="Default"
-          />
-          <ModeCard
-            active={mode === 'simulation'}
-            onClick={() => setMode('simulation')}
+            active
+            onClick={() => {}}
             icon={<ShieldCheck size={22} />}
             title="NEET SS Simulation"
             desc="NBEMS marking +4 / −1 / 0. Strict timer, navigate & mark for review, no lifelines. Full review at the end."

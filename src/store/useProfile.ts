@@ -35,7 +35,7 @@ interface ProfileState {
 const emptyStats = (): Record<Subject, SubjectStat> =>
   Object.fromEntries(SUBJECTS.map((s) => [s, { attempted: 0, correct: 0 }])) as Record<Subject, SubjectStat>;
 
-const defaultConfig: QuizConfig = { count: 10, minutes: 20, subjects: [], mode: 'arcade' };
+const defaultConfig: QuizConfig = { count: 10, minutes: 20, subjects: [], mode: 'simulation' };
 
 const initialProgress = {
   totalXP: 0,

@@ -28,7 +28,8 @@ export default function App() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#F1F5F9' : '#0F172A');
   }, [theme]);
 
-  const start = (config: QuizConfig) => setScreen({ name: 'quiz', config, key: Date.now() });
+  const start = (config: QuizConfig) =>
+    setScreen({ name: 'quiz', config: { ...config, mode: 'simulation' }, key: Date.now() });
 
   const finish = (r: QuizResult) => {
     const xpBefore = useProfile.getState().totalXP;

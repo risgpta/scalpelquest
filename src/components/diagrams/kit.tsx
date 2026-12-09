@@ -359,7 +359,7 @@ export function Tiles({ tiles, cols = 3, label }: { tiles: Tile[]; cols?: number
         return (
           <g key={i}>
             <rect x={x} y={y} width={tw} height={rowH[r]} rx={10} fill={col} fillOpacity={0.12} stroke={col} strokeWidth={1.2} />
-            <Txt x={x + tw / 2} y={y + 22} text={[t.big]} size={15} weight={800} fill={col} />
+            <Txt x={x + tw / 2} y={y + 22} text={[t.big]} size={Math.min(15, (tw - 10) / (t.big.length * 0.64))} weight={800} fill={col} />
             <Txt x={x + tw / 2} y={y + 38} text={wrap(t.small, sMax)} size={9.2} lh={11.5} />
           </g>
         );

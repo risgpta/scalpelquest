@@ -94,22 +94,22 @@ export function HomeDashboard({ onSetup, onStart, onOpenReport, onSettings }: Pr
           <QuickAction
             emoji="⚡"
             title="Quick 10"
-            sub="Arcade mock"
-            onClick={() => onStart({ count: 10, minutes: 20, subjects: [], mode: 'arcade' })}
+            sub="NEET SS mock"
+            onClick={() => onStart({ count: 10, minutes: 20, subjects: [], mode: 'simulation' })}
           />
           <QuickAction
             emoji="🎯"
             title={weakest ? SUBJECT_META[weakest].short : 'Weak spot'}
             sub={weakest ? 'Drill weakest' : 'Play to unlock'}
             disabled={!weakest}
-            onClick={() => weakest && onStart({ count: 10, minutes: 20, subjects: [weakest], mode: 'arcade' })}
+            onClick={() => weakest && onStart({ count: 10, minutes: 20, subjects: [weakest], mode: 'simulation' })}
           />
           <QuickAction
             emoji="🔖"
             title={`Saved (${bookmarks.length})`}
             sub="Bookmarks"
             disabled={!bookmarks.length}
-            onClick={() => onStart({ count: bookmarks.length, minutes: 20, subjects: [], mode: 'arcade', questionIds: bookmarks })}
+            onClick={() => onStart({ count: bookmarks.length, minutes: 20, subjects: [], mode: 'simulation', questionIds: bookmarks })}
           />
         </div>
 

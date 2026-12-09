@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react';
 import { Bars, C, Flow, Svg, Table, Tiles, Timeline, Txt } from './kit';
 import {
   AorticDissection,
@@ -21,12 +20,13 @@ import {
   ThyroglossalTract,
 } from './anatomy';
 
-interface Entry {
-  title: string;
-  render: () => ReactElement;
-}
+import type { Entry } from './specs';
+import { DIAGRAMS_A } from './extraA';
+import { DIAGRAMS_B } from './extraB';
 
 const reg: Record<string, Entry> = {
+  ...DIAGRAMS_A,
+  ...DIAGRAMS_B,
   // ── anatomical schematics
   'tef-gross': { title: 'Gross classification of EA / TEF', render: () => <TefGross /> },
   'hirschsprung-zones': { title: 'Hirschsprung disease — zones of the colon', render: () => <HirschsprungZones /> },
