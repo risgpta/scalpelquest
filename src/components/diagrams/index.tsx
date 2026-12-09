@@ -23,10 +23,14 @@ import {
 import type { Entry } from './specs';
 import { DIAGRAMS_A } from './extraA';
 import { DIAGRAMS_B } from './extraB';
+import { DIAGRAMS_C } from './extraC';
+import { DIAGRAMS_C2 } from './extraC2';
 
 const reg: Record<string, Entry> = {
   ...DIAGRAMS_A,
   ...DIAGRAMS_B,
+  ...DIAGRAMS_C,
+  ...DIAGRAMS_C2,
   // ── anatomical schematics
   'tef-gross': { title: 'Gross classification of EA / TEF', render: () => <TefGross /> },
   'hirschsprung-zones': { title: 'Hirschsprung disease — zones of the colon', render: () => <HirschsprungZones /> },
