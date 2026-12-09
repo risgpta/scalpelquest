@@ -1,0 +1,106 @@
+import { b, flow, r, rl, t, tbl, tiles, tl } from './specs';
+import type { Entry } from './specs';
+
+export const DIAGRAMS_PL_B: Record<string, Entry> = {
+  'lb-neck': flow('Severe post-burn neck contracture', [
+    r(b('Fixed flexion, small mouth', 'warn', 'mask + laryngoscopy may fail')),
+    r(b('Keep spontaneous breathing', 'info', 'no relaxant before tube')),
+    rl(['first', 'if fails'], b('Awake fibreoptic', 'good', 'topical airway, sedation'), b('Release under LA', 'good', 'ketamine, then intubate')),
+    r(b('Resurface: thick STSG', 'info', 'collar/splint 6–12 months'), b('Or flap: SCAI / expanded', 'info', 'less recontracture')),
+  ]),
+  'lb-excision': flow('Massive burn: excision plan', [
+    r(b('Resuscitated: day 2–5', 'info', 'early excision window')),
+    r(b('Stage ~20% TBSA a sitting', 'warn', 'blood loss, temp, ~2 h')),
+    r(b('Largest areas first', 'info', 'trunk, limbs; face ~day 10+')),
+    rl(['donor enough', 'donor scarce'], b('Mesh 1.5–2:1 autograft', 'good', 'sheet graft hands, face'), b('4–6:1 + allograft or Meek', 'good', 'template, then reharvest')),
+  ]),
+  'lb-integra': tl('Integra — two-stage timeline', [
+    { when: 'Day 0', what: 'Excise to viable bed; apply template', tone: 'info' },
+    { when: 'Days 1–14', what: 'Fibroblast and vessel ingrowth into matrix', tone: 'n' },
+    { when: 'Watch', what: 'Seroma, haematoma, infection: drain early', tone: 'bad' },
+    { when: '~2–3 weeks', what: 'Straw-yellow/peach = neodermis ready', tone: 'warn' },
+    { when: 'Stage 2', what: 'Peel silicone; thin STSG 0.004–0.006 in', tone: 'good', hi: true },
+  ]),
+  'lb-expander': tiles('Tissue expansion — selection', [
+    t('Scalp ≤ 50%', 'burn alopecia: classic use', 'good'),
+    t('Forehead', 'scars, naevi: good match', 'good'),
+    t('Giant naevus', 'staged serial expansion', 'good'),
+    t('Irradiated', 'stiff, ischaemic: avoid', 'bad'),
+    t('Below knee', 'highest complication rate', 'bad'),
+    t('Infection', 'exposure, extrusion, seroma', 'warn'),
+  ]),
+  'lb-tar': tbl('Component separation compared', ['', 'Anterior (Ramirez)', 'Posterior (TAR)'], [0.24, 0.38, 0.38], [
+    ['Layer cut', 'EO aponeurosis', 'Post. sheath + TA muscle'],
+    ['Skin flaps', 'Wide undermining', 'None'],
+    ['Wound issues', 'Higher', 'Lower'],
+    ['Mesh space', 'Onlay usually', 'Large sublay'],
+    ['After failed ACS', 'Little left to gain', 'Recognised salvage'],
+  ], { hiCol: 2, note: 'Sublay mesh: lowest recurrence and infection' }),
+  'lb-alcl': flow('BIA-ALCL pathway', [
+    r(b('Late seroma > 1 yr', 'warn', 'textured implant')),
+    r(b('US-guided aspiration', 'info', 'cytology, CD30 IHC, flow')),
+    r(b('CD30+ / ALK−', 'bad', 'stage with PET-CT')),
+    rl(['capsule only', 'mass / nodes'], b('Implant out + en bloc', 'good', 'total capsulectomy: curative'), b('Add systemic therapy', 'warn', 'BV-CHP or CHOP ± RT')),
+  ]),
+  'lb-gynae': flow('Gynaecomastia work-up', [
+    r(b('Rapid, tender, young male', 'warn', 'or raised hCG / oestradiol')),
+    r(b('Bloods: hCG, LH, T, E2', 'info', 'plus PRL, LFT, TFT')),
+    rl(['hCG raised', 'normal'], b('Scrotal ultrasound', 'bad', 'even if testes feel normal'), b('Drugs, idiopathic', 'info', 'pubertal: observe')),
+    r(b('If US normal: CT', 'warn', 'extragonadal GCT, other hCG'), b('Surgery by Simon grade', 'good', 'lipo ± subareolar excision')),
+  ]),
+  'lb-lip': tbl('Lip reconstruction by defect size', ['Defect', 'Reconstruction'], [0.3, 0.7], [
+    ['< 1/3', 'V or W wedge, primary closure'],
+    ['1/3–2/3 central', 'Abbe cross-lip flap (2 stages)'],
+    ['1/3–2/3 + angle', 'Estlander (1 stage, blunt angle)'],
+    ['> 2/3', 'Karapandzic (sensate, microstomia)'],
+    ['Total', 'Bernard-Burow/Webster, free RFF'],
+  ], { hi: 2, note: 'Cross-lip flaps ride on the labial artery' }),
+  'lb-eyelid': tbl('Lower eyelid full-thickness defects', ['Defect', 'Reconstruction'], [0.3, 0.7], [
+    ['< 25–30%', 'Direct closure'],
+    ['Up to ~40%', 'Direct + canthotomy/cantholysis'],
+    ['~40–60%', 'Tenzel semicircular flap'],
+    ['> 50–60%', 'Hughes flap + FTSG (2 stages)'],
+    ['Monocular / child', 'Mustardé + palate/septal graft'],
+  ], { hi: 4, note: 'One lamella flap, other lamella graft' }),
+  'lb-ear': flow('Auricular haematoma to perichondritis', [
+    r(b('Shear trauma: haematoma', 'warn', 'perichondrium lifted off')),
+    rl(['drained + bolster', 'missed / reaccumulated'], b('Normal contour', 'good', 'drain early, bolster 5–7 d'), b('Necrosis or infection', 'bad', 'cauliflower ear')),
+    r(b('Perichondritis', 'bad', 'lobule spared; Pseudomonas')),
+    r(b('I&D, debride, bolster', 'good', 'fluoroquinolone cover')),
+  ]),
+  'lb-noreflow': flow('No-reflow after flap thrombosis', [
+    r(b('Anastomotic thrombosis', 'warn', 'most in first 24–48 h')),
+    r(b('Secondary ischaemia', 'bad', 'worse than primary ischaemia')),
+    r(b('Endothelial swelling', 'bad', 'leukocyte plugs, platelets'), b('Interstitial oedema', 'bad', 'capillaries compressed')),
+    r(b('Patent anastomosis, no flow', 'bad', 'largely irreversible')),
+    r(b('Prevention: close monitoring', 'good', 'early re-exploration')),
+  ]),
+  'lb-alt': tiles('ALT flap anatomy', [
+    t('Desc. LCFA', 'descending branch: pedicle', 'good'),
+    t('~80–90%', 'musculocutaneous via VL', 'info'),
+    t('~10–20%', 'septocutaneous', 'info'),
+    t('3 cm circle', 'midpoint ASIS–patella line', 'vi'),
+    t('Spare nerve', 'motor branch to VL', 'warn'),
+    t('No ALT perf', 'go medial: AMT, same incision', 'n'),
+  ]),
+  'lb-nose': flow('Nasal tip defect — choosing cover', [
+    r(b('Tip defect after Mohs', 'info', 'size, depth, % of subunit')),
+    rl(['≤ 1.5 cm', '> 1.5 cm or > 50%'], b('Bilobed (Zitelli)', 'good', '≥ 5 mm from alar rim'), b('Excise rest of subunit', 'warn', 'scars at subunit borders')),
+    r(b('Single stage', 'info', '90–100° total arc'), b('Paramedian forehead', 'good', 'supratrochlear; divide 3 wk')),
+    r(b('Lining, support, cover', 'vi', 'cartilage grafts as needed')),
+  ]),
+  'lb-hs': tbl('Hurley staging of HS', ['Stage', 'Features', 'Surgery'], [0.16, 0.46, 0.38], [
+    ['I', 'Abscesses, no tracts/scar', 'Punch/limited excision'],
+    ['II', 'Tracts + scar, separated', 'Deroofing'],
+    ['III', 'Diffuse interconnected tracts', 'Wide excision + recon'],
+    ['Biologic', 'Adalimumab, secukinumab', 'Continue around surgery'],
+  ], { hi: 2, note: 'SHARPS: adalimumab + surgery, no infection rise' }),
+  'lb-fightbite': tiles('Fight bite over MCP', [
+    t('Fist flexed', 'tooth hits tendon + capsule', 'warn'),
+    t('Extend: hides', 'wounds slide proximally', 'bad'),
+    t('Theatre', 'explore, arthrotomy, washout', 'good'),
+    t('Leave open', 'no primary closure', 'good'),
+    t('Co-amoxiclav', 'covers Eikenella', 'info'),
+    t('Not clinda', 'Eikenella resistant', 'bad'),
+  ]),
+};

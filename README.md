@@ -6,12 +6,12 @@ A mobile-first, gamified MCQ trainer for **NEET SS (Surgical Group)**: think Duo
 
 ## Features
 - **9 subjects:** Pediatric Surgery, Neurosurgery, CTVS, Plastic Surgery, Urology, Oncology, Gastrosurgery, General Surgery, Trauma & Burns
-- **145 clinical-vignette MCQs** (16 per subject, 17 in General Surgery), with options shuffled every attempt
+- **205 clinical-vignette MCQs** (46 each in Pediatric and Plastic Surgery; 16–17 in the other subjects), with options shuffled every attempt
 - **Quiz setup:** 10/20/30/40 questions · 20–40 min timer · Grand Mock or chosen subjects
 - **NEET SS Simulation (the only mode):** +4 / −1 / 0 marking, strict timer, question palette, mark-for-review, full review at the end with explanations, inline SVG diagrams and Knowledge Brownies
 - **Operative Report:** score, accuracy, avg time, XP, specialty breakdown, filterable review, one-tap *Retry wrong answers*
 - **Progression:** Intern → Junior Resident → Senior Resident → Fellow → Attending → Chief of Surgery
-- **141 diagrams:** anatomical schematics, algorithms, staging tables and timelines (open `#diagrams` to browse them all)
+- **201 diagrams:** anatomical schematics, algorithms, staging tables and timelines (open `#diagrams` to browse them all)
 - Dark "scrub monitor" theme + light mode · bookmarks · day streak · `localStorage` persistence
 - **Custom JSON import** (Settings) for larger question banks
 

@@ -25,12 +25,20 @@ import { DIAGRAMS_A } from './extraA';
 import { DIAGRAMS_B } from './extraB';
 import { DIAGRAMS_C } from './extraC';
 import { DIAGRAMS_C2 } from './extraC2';
+import { DIAGRAMS_PED_A } from './extraPedA';
+import { DIAGRAMS_PED_B } from './extraPedB';
+import { DIAGRAMS_PL_A } from './extraPlA';
+import { DIAGRAMS_PL_B } from './extraPlB';
 
 const reg: Record<string, Entry> = {
   ...DIAGRAMS_A,
   ...DIAGRAMS_B,
   ...DIAGRAMS_C,
   ...DIAGRAMS_C2,
+  ...DIAGRAMS_PED_A,
+  ...DIAGRAMS_PED_B,
+  ...DIAGRAMS_PL_A,
+  ...DIAGRAMS_PL_B,
   // ── anatomical schematics
   'tef-gross': { title: 'Gross classification of EA / TEF', render: () => <TefGross /> },
   'hirschsprung-zones': { title: 'Hirschsprung disease — zones of the colon', render: () => <HirschsprungZones /> },

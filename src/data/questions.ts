@@ -2,6 +2,10 @@ import type { Question } from '../types/quiz';
 import { EXTRA_A } from './extraA';
 import { EXTRA_B } from './extraB';
 import { EXTRA_C } from './extraC';
+import { PED_A } from './extraPedA';
+import { PED_B } from './extraPedB';
+import { PL_A } from './extraPlA';
+import { PL_B } from './extraPlB';
 import { HARDENED } from './hardened';
 
 /**
@@ -955,4 +959,4 @@ const BASE: Question[] = [
 ];
 
 /** Live bank: seed + expansion packs A, B & C, with hardened overrides. */
-export const QUESTIONS: Question[] = [...BASE, ...EXTRA_A, ...EXTRA_B, ...EXTRA_C].map((q) => HARDENED[q.id] ?? q);
+export const QUESTIONS: Question[] = [...BASE, ...EXTRA_A, ...EXTRA_B, ...EXTRA_C, ...PED_A, ...PED_B, ...PL_A, ...PL_B].map((q) => HARDENED[q.id] ?? q);
